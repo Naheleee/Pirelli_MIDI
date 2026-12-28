@@ -68,8 +68,7 @@ function getSquareCameraPoint(point) {
     const visibleHeight = sourceAspect < squareAspect ? sourceAspect / squareAspect : 1;
     const cropLeft = (1 - visibleWidth) / 2;
     const cropTop = (1 - visibleHeight) / 2;
-    const mirroredX = 1 - point.x;
-    const x = (mirroredX - cropLeft) / visibleWidth;
+    const x = (point.x - cropLeft) / visibleWidth;
     const y = (point.y - cropTop) / visibleHeight;
 
     if (x < 0 || x > 1 || y < 0 || y > 1) return null;
@@ -116,8 +115,6 @@ function showHandTrackingResults(results) {
     const detectedHands = results.multiHandLandmarks ?? [];
     handTrackingContext.save();
     handTrackingContext.clearRect(0, 0, handTrackingCanvas.width, handTrackingCanvas.height);
-    handTrackingContext.translate(handTrackingCanvas.width, 0);
-    handTrackingContext.scale(-1, 1);
     detectedHands.forEach(landmarks =>
         drawFingertips(handTrackingContext, handTrackingCanvas, landmarks, '#1A1A1A', '#F46404', 7)
     );

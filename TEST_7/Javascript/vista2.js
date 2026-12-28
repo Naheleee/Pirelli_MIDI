@@ -83,8 +83,6 @@ localRealtime.channels.get('handtracking-vista2').subscribe('fingertips', messag
         handTrackingCanvas.width,
         handTrackingCanvas.height
     );
-    handTrackingContext.translate(handTrackingCanvas.width, 0);
-    handTrackingContext.scale(-1, 1);
     handTrackingContext.fillStyle = '#1A1A1A';
     handTrackingContext.strokeStyle = '#F46404';
     handTrackingContext.lineWidth = 1.5;
